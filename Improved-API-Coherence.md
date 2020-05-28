@@ -42,6 +42,7 @@ rddOfTriples
 ```
 RDD[Resource] rddOfResources = ...
 rddOfTuples = rdd.map(r -> (r.getURI, r.getPropertyValue(RDF.type))
+rddOfTuples.toDF() // Maybe we need some more parameters to link tuples to dataframes?
 
 rddOfResources.asDataset()
 
