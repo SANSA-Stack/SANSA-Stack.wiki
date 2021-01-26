@@ -15,7 +15,7 @@ Following the *Don't repeat yourself (DRY)* principle, test cases should follow 
 
 
 
-```turtle```
+```turtle
 # /src/test/resources/custom-sparql-ts/manifest.ttl
 
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
@@ -30,7 +30,7 @@ Following the *Don't repeat yourself (DRY)* principle, test cases should follow 
 ```
 
 A snippet showing the concrete manifest for test cases is as follows:
-```turtle```
+```turtle
 # /src/test/resources/custom-sparql-ts/issues/manifest.ttl
 
 <>  rdf:type mf:Manifest ;
