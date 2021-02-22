@@ -47,7 +47,7 @@ Example output:
 ## The Schema Mapping
 
 The backbone of a schema mapping is a mapping of target schema column names to SPARQL-based decision trees.
-The decision tree encodes conditional mappings such as. 
+The decision tree encodes conditional mappings which are effectively akin to (nested) switch-case statements.
 
 In the simplest case this is used to only map RDF terms of a certain type (e.g. xsd:integer) to a specific target column:
 ```
