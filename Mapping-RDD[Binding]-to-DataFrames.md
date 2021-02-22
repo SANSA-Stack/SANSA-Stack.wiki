@@ -1,7 +1,33 @@
-This is a stub.
+This article is a stub.
 
 
-Conversion of a SELECT query result to a dataframe (using default options) is shown below:
+Conversion of an RDD[Binding] - such as the result of a  SPARQL SELECT query - to a dataframe (using default options) can be performed by
+creating a *schema mapper* that produces a *schema mapping*. Application of the Schema mapping to the original RDD[Binding] produces the data frame.
+
+The backbone of a schema mapping is a mapping of target schema column names to SPARQL-based decision trees.
+The decision tree encodes conditional mappings such as. 
+
+In the simplest case this is used to only map RDF terms of a certain type (e.g. xsd:integer) to a specific target column:
+```
+?targetColumn: SWITCH (datatype(?sourceColumn)) {
+  case xsd:integer: xsd:integer(?sourceColumn)
+  // default: null
+}
+```
+
+In more complex setups this mechanism is indented to allow use of discriminator columns:
+```
+?targetColumn: SWITCH (?discriminatorColumn) {
+  case 1: STR(?sourceColumnFoo)
+  case 2: STR(?sourceColumnBar * 2)
+  // default: null
+}
+```
+
+
+> :wrench: `RddOfBindingToDataFrameMapper.configureSchemaMapper` scans all bindings in the RDD in order to collect statistics about datatypes and null values.
+
+The code is as follows:
 ```scala
 val resultSet = qef.createQueryExecution("SELECT * { ?s ?p ?o }")
   .execSelectSpark()
