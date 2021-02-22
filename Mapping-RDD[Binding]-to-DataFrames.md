@@ -51,7 +51,7 @@ The decision tree encodes conditional mappings which are effectively akin to (ne
 
 In the simplest case this is used to only map RDF terms of a certain type (e.g. xsd:integer) to a specific target column:
 ```
-?targetColumn: SWITCH (datatype(?sourceColumn)) {
+?targetColumn := SWITCH (datatype(?sourceColumn)) {
   case xsd:integer: xsd:integer(?sourceColumn)
   // default: null
 }
@@ -59,7 +59,7 @@ In the simplest case this is used to only map RDF terms of a certain type (e.g. 
 
 In more complex setups this mechanism is indented to allow use of discriminator columns:
 ```
-?targetColumn: SWITCH (?discriminatorColumn) {
+?targetColumn := SWITCH (?discriminatorColumn) {
   case 1: STR(?sourceColumnFoo)
   case 2: STR(?sourceColumnBar * 2)
   // default: null
