@@ -1,10 +1,14 @@
-This article is a stub.
-
+## Mapping RDD[Binding] to DataFrames
 
 Conversion of an RDD[Binding] - such as the result of a  SPARQL SELECT query - to a dataframe (using default options) can be performed by
 creating a *schema mapper* that produces a *schema mapping*. Application of the Schema mapping to the original RDD[Binding] produces the data frame.
 
 > :wrench: `RddOfBindingToDataFrameMapper.configureSchemaMapper` scans all bindings in the RDD in order to collect statistics about datatypes and null values.
+
+* The terms column and variable are used interchangably.
+* If a source column has a unique type then the target column will be named after the source column
+* If a source column mixes types, such as xsd:int and xsd:integer, then the for each type a new target column is created with the naming convention `sourceColumnName_localNameOfDatatypeIri`.
+* By default type promotion is enabled, which means that weaker types (such as xsd:short) are prometed to mighter ones (such as xsd:int) when mixed with them.
 
 The code is as follows:
 ```scala
