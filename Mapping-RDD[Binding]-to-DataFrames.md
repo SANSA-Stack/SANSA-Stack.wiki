@@ -3,17 +3,20 @@ This is a stub.
 
 Conversion of a SELECT query result to a dataframe (using default options) is shown below:
 ```scala
-    val resultSet = qef.createQueryExecution("SELECT * { ?s ?p ?o }")
-      .execSelectSpark()
+val resultSet = qef.createQueryExecution("SELECT * { ?s ?p ?o }")
+  .execSelectSpark()
 
-    val schemaMapper = RddOfBindingToDataFrameMapper
-      .configureSchemaMapper(resultSet)
+val schemaMapper = RddOfBindingToDataFrameMapper
+  .configureSchemaMapper(resultSet)
 
-    val schemaMapping = schemaMapper
-       /* If desired change state of the schema Mapper */
-      .createSchemaMapping()
+val schemaMapping = schemaMapper
+   /* If desired change state of the schema Mapper */
+  .createSchemaMapping()
 
-    val dataFrame = RddOfBindingToDataFrameMapper.applySchemaMapping(resultSet.getBindings(), schemaMapping)
+val dataFrame = RddOfBindingToDataFrameMapper.applySchemaMapping(
+                    resultSet.getBindings(), schemaMapping)
+					
+dataFrame.show(20)
 ```
 
 Example output:
