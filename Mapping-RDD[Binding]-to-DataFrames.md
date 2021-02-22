@@ -19,7 +19,7 @@ val schemaMapper = RddOfBindingToDataFrameMapper
   .configureSchemaMapper(resultSet)
 
 val schemaMapping = schemaMapper
-   /* If desired change state of the schema Mapper */
+   /* Optionally modify the configuration of the schema mapper */
   .createSchemaMapping()
 
 val dataFrame = RddOfBindingToDataFrameMapper.applySchemaMapping(
