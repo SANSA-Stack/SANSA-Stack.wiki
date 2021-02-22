@@ -15,8 +15,7 @@ The code is as follows:
 val resultSet = qef.createQueryExecution("SELECT * { ?s ?p ?o }")
   .execSelectSpark()
 
-val schemaMapper = RddOfBindingToDataFrameMapper
-  .configureSchemaMapper(resultSet)
+val schemaMapper = RddOfBindingToDataFrameMapper.configureSchemaMapper(resultSet)
 
 val schemaMapping = schemaMapper
    /* Optionally modify the configuration of the schema mapper */
