@@ -5,7 +5,7 @@ creating a *schema mapper* that produces a *schema mapping*. Application of the 
 
 > :wrench: `RddOfBindingToDataFrameMapper.configureSchemaMapper` scans all bindings in the RDD in order to collect statistics about datatypes and null values.
 
-* The terms column and variable are used interchangably.
+* The terms *column* and *variable* are used interchangably.
 * If a source column has a unique type then the target column will be named after the source column
 * If a source column mixes types, such as xsd:int and xsd:integer, then the for each type a new target column is created with the naming convention `sourceColumnName_localNameOfDatatypeIri`.
 * By default type promotion is enabled, which means that weaker types (such as xsd:short) are promoted to mighter ones (such as xsd:int) when mixing with them.
